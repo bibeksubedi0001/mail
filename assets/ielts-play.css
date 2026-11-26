@@ -1,0 +1,461 @@
+/* Practice inside the IELTS notes (ielts_play.py): the panels and what is in them */
+.ip,.ip-board{--ip-ok:#e7f0ea;--ip-ok-ink:#1d6b45;--ip-bad:#f7e4df;--ip-bad-ink:#b4513a}
+html[data-theme="dark"] :is(.ip,.ip-board){--ip-ok:var(--green-tint);--ip-ok-ink:var(--accent);--ip-bad:var(--red-tint);--ip-bad-ink:var(--bounce)}
+.ip{position:relative;margin:18px 0 0;padding:15px 18px 14px;max-width:104ch;background:var(--white);border:1px solid var(--rule-2);
+  border-left:3px solid var(--accent);scroll-margin-top:72px}
+.ip-sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ip-sh small{font:500 13px/1.4 var(--sans);letter-spacing:0;color:var(--ink-3)}
+.ip-jump{margin:10px 0 0;font:600 13px/1.4 var(--sans)}
+.ip-jump a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.ip-jump a:hover{color:var(--ink)}
+.ip-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin:0 0 8px}
+.ip-k{font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ip-t{font:600 18px/1.3 var(--serif);color:var(--ink)}
+.ip-s{margin-left:auto;font:600 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ip-s:not(:empty)::before{content:"\2713\00a0"}
+.ip-lead{margin:0 0 12px;max-width:86ch;font:14.5px/1.55 var(--sans);color:var(--ink-2)}
+.ip-lead b{color:var(--ink)}
+.ip-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 0;font:13px/1.4 var(--sans);color:var(--ink-3)}
+.ip-sc{margin-right:auto;font-variant-numeric:tabular-nums}
+.ip .btn,.ip-board .btn{cursor:pointer}
+.ip [hidden],.ip-board [hidden],.ip-tools [hidden]{display:none!important}
+.ip code{font:500 12.5px/1.3 var(--mono);background:var(--paper-2);padding:1px 5px;color:var(--ink)}
+
+/* questions with choices */
+.ip-qs{list-style:none;margin:0;padding:0;counter-reset:ipq}
+.ip-q{counter-increment:ipq;padding:12px 0 10px;border-top:1px solid var(--rule)}
+.ip-qs>.ip-q:first-child{border-top:0;padding-top:2px}
+.ip-pass+.ip-q{border-top:0}
+.ip-q+.ip-pass{margin-top:20px}
+.ip-qt{margin:0 0 8px;max-width:86ch;font:16px/1.5 var(--serif);color:var(--ink)}
+.ip-qt::before{content:counter(ipq) ".\00a0";font:600 12px/1 var(--mono);color:var(--ink-3)}
+.ip-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ip-opt{font:500 13.5px/1.35 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:0;padding:8px 12px;
+  cursor:pointer;text-align:left}
+.ip-opt:hover:not(:disabled){border-color:var(--ink)}
+.ip-opt:focus-visible,.ip-chip:focus-visible,.ip-tok:focus-visible,.ip-syl:focus-visible,.ip-card:focus-visible,.ip-mv button:focus-visible,
+.ip-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ip-opt:disabled{cursor:default;color:var(--ink-3)}
+.ip-opt.is-key,.ip-opt.is-right{background:var(--ip-ok);border-color:var(--ip-ok-ink);color:var(--ink)}
+.ip-opt.is-right{font-weight:600}
+.ip-opt.is-wrong{background:var(--ip-bad);border-color:var(--ip-bad-ink);color:var(--ink)}
+.ip-why{margin:9px 0 0;padding:0 0 0 12px;max-width:86ch;border-left:2px solid var(--rule-2);font:13.8px/1.5 var(--sans);color:var(--ink-2)}
+.ip-why b{color:var(--ink)}
+.ip-pass{margin:12px 0 2px;padding:10px 14px;max-width:86ch;background:var(--paper);border-left:3px solid var(--ink);font:15.5px/1.55 var(--serif);color:var(--ink)}
+.ip-spark{display:block;width:230px;max-width:100%;height:auto;margin:0 0 8px;background:var(--paper);border:1px solid var(--rule)}
+.ip-spark polyline{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ip-spark line{stroke:var(--rule-2);stroke-width:1}
+
+/* cards to turn */
+.ip-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;width:100%;min-height:128px;box-sizing:border-box;
+  padding:16px 18px;text-align:left;background:var(--paper);border:1px solid var(--rule-2);border-top:2px solid var(--ink);border-radius:0;
+  color:var(--ink);cursor:pointer;font:inherit}
+.ip-card:hover{border-color:var(--ink)}
+.ip-card.is-back{background:var(--ip-ok);border-top-color:var(--accent)}
+.ip-card.is-end{cursor:default}
+.ip-side{font:600 10.5px/1.2 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+.ip-face{max-width:72ch;font:19px/1.45 var(--serif)}
+.ip-tap{font:12px/1.2 var(--sans);color:var(--ink-3)}
+.ip-card.is-back .ip-tap,.ip-card.is-end .ip-tap{visibility:hidden}
+
+/* things to sort into boxes */
+.ip-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;background:var(--paper);border:1px dashed var(--rule-2)}
+.ip-chip{font:500 13.5px/1.35 var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--rule-2);border-radius:0;padding:7px 11px;
+  cursor:pointer;text-align:left;max-width:100%}
+.ip-chip:hover{border-color:var(--ink)}
+.ip-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ip-chip.is-right{background:var(--ip-ok);border-color:var(--ip-ok-ink)}
+.ip-chip.is-wrong{background:var(--ip-bad);border-color:var(--ip-bad-ink)}
+.ip-bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ip-bins.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ip-bin{min-height:92px;padding:10px 10px 12px;border:1px solid var(--rule-2);border-top:2px solid var(--ink);background:var(--white)}
+.ip-sort.has-pick .ip-bin{border-color:var(--accent);cursor:pointer}
+.ip-bin>b{display:block;margin:0 0 8px;font:600 11px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.ip-drop{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+
+/* a list to put in order */
+.ip-order{list-style:none;margin:0;padding:0;counter-reset:ipo}
+.ip-order li{counter-increment:ipo;display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:8px 10px 8px 12px;background:var(--paper);
+  border:1px solid var(--rule-2);font:14.5px/1.45 var(--sans);color:var(--ink);cursor:grab}
+.ip-order li::before{content:counter(ipo);flex:none;width:18px;font:600 12px/1 var(--mono);color:var(--ink-3)}
+.ip-ot{flex:1;min-width:0}
+.ip-mv{flex:none;display:inline-flex;gap:4px}
+.ip-mv button{width:30px;height:30px;font:600 14px/1 var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--rule-2);border-radius:0;cursor:pointer}
+.ip-mv button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ip-order li.is-right{background:var(--ip-ok);border-color:var(--ip-ok-ink)}
+.ip-order li.is-wrong{background:var(--ip-bad);border-color:var(--ip-bad-ink)}
+.ip-order li.is-drag{opacity:.45}
+
+/* words to pick out of a line */
+.ip-spotline{margin:0;max-width:86ch;font:17px/2.05 var(--serif);color:var(--ink)}
+.ip-tok{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px dashed var(--rule-2);border-radius:0;padding:1px 2px;margin:0 1px;cursor:pointer}
+.ip-tok:hover{background:var(--paper-2)}
+.ip-tok[aria-pressed="true"]{background:var(--mark);border-bottom:1px solid var(--ink)}
+.ip-tok.is-right{background:var(--ip-ok);border-bottom:2px solid var(--ip-ok-ink)}
+.ip-tok.is-wrong{background:var(--ip-bad);border-bottom:2px solid var(--ip-bad-ink)}
+.ip-tok.is-missed{box-shadow:inset 0 0 0 1px var(--ip-ok-ink)}
+.ip-spot.is-set .ip-tok{cursor:default}
+
+/* a clock in stages, and a box to write in */
+.ip-clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ip-clock b{font:600 34px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ip-clock span{font:500 13.5px/1.3 var(--sans);color:var(--ink-2)}
+.ip.is-up .ip-clock b{color:var(--bounce)}
+.ip-track{display:flex;gap:3px;margin:10px 0 0}
+.ip-track span{position:relative;min-width:0;height:22px;background:var(--paper-2);overflow:hidden}
+.ip-track i{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--accent);opacity:.3}
+.ip-track span.is-on i{opacity:.6}
+.ip-track em{position:relative;display:block;padding:0 6px;font:500 11px/22px var(--sans);font-style:normal;color:var(--ink);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.ip-write{margin:12px 0 0}
+.ip textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;font:16px/1.6 var(--serif);color:var(--ink);background:var(--paper);
+  border:1px solid var(--rule-2);border-radius:0;resize:vertical}
+.ip textarea:focus,.ip input[type=text]:focus,.ip-note textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ip-wc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font:13px/1.4 var(--sans);color:var(--ink-2)}
+.ip-wc b{font:600 15px/1 var(--mono);color:var(--ink)}
+.ip-gauge{flex:0 1 180px;height:6px;background:var(--paper-2);overflow:hidden}
+.ip-gauge i{display:block;height:100%;width:0;background:var(--ink-3)}
+.ip-write.is-low .ip-gauge i{background:var(--bounce)}
+.ip-write.is-ok .ip-gauge i,.ip-write.is-long .ip-gauge i{background:var(--amber)}
+.ip-write.is-sweet .ip-gauge i{background:var(--accent)}
+.ip-wc .linkbtn{margin-left:auto}
+
+/* sentences read aloud, to type */
+.ip-dicts{list-style:none;margin:0;padding:0}
+.ip-dict{display:grid;grid-template-columns:150px auto minmax(0,1fr) auto;align-items:center;gap:8px 10px;padding:9px 0;border-top:1px solid var(--rule)}
+.ip-dict:first-child{border-top:0}
+.ip-dl{font:600 13px/1.3 var(--sans);color:var(--ink)}
+.ip-dict input{min-width:0;padding:8px 10px;font:500 15px/1.2 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:0}
+.ip-dict.is-right input{background:var(--ip-ok);border-color:var(--ip-ok-ink)}
+.ip-dict.is-wrong input{background:var(--ip-bad);border-color:var(--ip-bad-ink)}
+.ip-dict .ip-why,.ip-saytext{grid-column:1/-1;margin-top:0}
+.ip-saytext{margin:0;font:15px/1.5 var(--serif);color:var(--ink-2)}
+.ip-novoice{display:none}
+.ip.no-voice .ip-novoice{display:block}
+
+/* the stressed part of a word */
+.ip-words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px}
+.ip-word{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.ip-syls{display:inline-flex;flex-wrap:wrap;gap:2px}
+.ip-syl{font:500 17px/1.2 var(--serif);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:0;padding:6px 8px;cursor:pointer}
+.ip-syl:hover{border-color:var(--ink)}
+.ip-word.is-set .ip-syl{cursor:default}
+.ip-syl.is-key{background:var(--ip-ok);border-color:var(--ip-ok-ink);font-weight:700;text-transform:uppercase}
+.ip-syl.is-miss{background:var(--ip-bad);border-color:var(--ip-bad-ink)}
+.ip-word .linkbtn{font:13px/1.2 var(--sans)}
+
+/* a cue card, its two stages, a recording, and how it went */
+.ip-cuegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px;align-items:start}
+.ip-cuecard{padding:12px 16px 13px;background:var(--paper);border:1px solid var(--rule-2);border-left:3px solid var(--ink)}
+.ip-cuecard p{margin:0}
+.ip-cueh{font:600 16.5px/1.45 var(--serif);color:var(--ink)}
+.ip-cues{margin-top:8px!important;font:13.5px/1.4 var(--sans);color:var(--ink-2)}
+.ip-cuecard ul{margin:4px 0 6px;padding-left:1.2em;font:15.5px/1.5 var(--serif);color:var(--ink)}
+.ip-cuee{font:15.5px/1.5 var(--serif);color:var(--ink)}
+.ip-cuecard a{display:inline-block;margin-top:8px;font:13px/1.4 var(--sans)}
+.ip-cueans{margin:14px 0 0;padding:12px 16px 13px;background:var(--paper);border:1px solid var(--rule-2);border-top:2px solid var(--ink)}
+.ip-cuea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:10px 26px;align-items:start}
+.ip-cuea[hidden],.ip-cueans[hidden]{display:none}
+.ip-cuea .lbl{margin:0 0 6px;color:var(--accent)}
+.ip-cuea .lbl span{margin-left:8px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.ip-cuen ul{margin:0;padding-left:1.2em;font:15px/1.5 var(--serif);color:var(--ink)}
+.ip-cuet p:not(.lbl){margin:0 0 8px;max-width:78ch;font:16.5px/1.72 var(--serif);color:var(--ink)}
+.ip-cuet p:last-child{margin-bottom:0}
+.ip-rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 0;font:500 13px/1.3 var(--sans);color:var(--ink-2)}
+.ip-rate label{display:inline-flex;align-items:center;gap:7px}
+.ip select{padding:5px 8px;font:600 13.5px/1.2 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:0}
+.ip-log{list-style:none;margin:10px 0 0;padding:0;font:13px/1.5 var(--sans);color:var(--ink-2)}
+.ip-log li{padding:4px 0;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.ip audio{display:block;width:100%;max-width:440px;margin:10px 0 0}
+.ip-paceq{margin:12px 0 10px;max-width:76ch;font:19px/1.45 var(--serif);color:var(--ink)}
+.ip .seg{display:inline-flex}
+.ip .seg button{padding:8px 12px;cursor:pointer}
+
+/* the same answer at two or three levels */
+.ip-vers{margin:12px 0 0}
+.ip-ver{padding:12px 16px 13px;background:var(--paper);border:1px solid var(--rule-2);border-top:2px solid var(--ink)}
+.ip-ver>.lbl{margin:0 0 6px;color:var(--accent)}
+.ip-vtext{margin:0;max-width:78ch;font:16.5px/1.72 var(--serif);color:var(--ink)}
+.ip-vnotes{margin:10px 0 0;padding-left:1.2em;max-width:82ch;font:13.8px/1.5 var(--sans);color:var(--ink-2)}
+.ip-vnotes li{margin:0 0 4px}
+.ip-bad{background:var(--ip-bad);border-bottom:2px solid var(--ip-bad-ink)}
+.ip-good{background:var(--ip-ok);border-bottom:2px solid var(--ip-ok-ink)}
+.ip-key{margin:10px 0 0}
+.ip-key span{padding:0 3px;color:var(--ink)}
+.ip-ladder.is-all .ip-vers{display:grid;gap:12px;align-items:start}
+.ip-ladder.is-all .ip-vers.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ip-ladder.is-all .ip-vers.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ip-ladder.is-all .ip-vtext{font-size:15px;line-height:1.62}
+@container (max-width:900px){.ip-ladder.is-all .ip-vers.n3{grid-template-columns:minmax(0,1fr)}}
+
+/* a weak sentence or a small task: your version, then a stronger one */
+.ip-rvs{list-style:none;margin:0;padding:0}
+.ip-rv{padding:13px 0 12px;border-top:1px solid var(--rule)}
+.ip-rv:first-child{border-top:0;padding-top:2px}
+.ip-rvq{margin:0 0 8px;max-width:86ch;font:16.5px/1.5 var(--serif);color:var(--ink)}
+.ip-rvtag{display:inline-block;margin:0 9px 0 0;padding:1px 6px;vertical-align:2px;background:var(--paper-2);border:1px solid var(--rule-2);
+  font:600 10px/1.5 var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.ip-rv textarea{max-width:86ch;margin:0 0 8px;font-size:15.5px;line-height:1.5}
+.ip-rva{margin:2px 0 0;padding:10px 14px;max-width:86ch;box-sizing:border-box;background:var(--ip-ok);border-left:3px solid var(--ip-ok-ink)}
+.ip-rvm{margin:0;font:16.5px/1.5 var(--serif);color:var(--ink)}
+.ip-rva .ip-why{margin-top:7px;padding-left:0;border-left:0}
+.ip-rvr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:9px 0 0;font:13px/1.3 var(--sans);color:var(--ink-2)}
+.ip-rvr .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* words to pair with what they mean */
+.ip-mgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 14px;max-width:86ch}
+.ip-m{font:500 14px/1.35 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:0;padding:9px 12px;
+  cursor:pointer;text-align:left}
+.ip-m[data-side="l"]{grid-column:1;font:600 15.5px/1.3 var(--serif)}
+.ip-m[data-side="r"]{grid-column:2}
+.ip-m:hover:not(:disabled){border-color:var(--ink)}
+.ip-m:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ip-m[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ip-m.is-right{background:var(--ip-ok);border-color:var(--ip-ok-ink);color:var(--ink);cursor:default}
+.ip-m.is-wrong{background:var(--ip-bad);border-color:var(--ip-bad-ink);color:var(--ink)}
+
+/* a sentence to rewrite or a gap to fill by typing */
+.ip-dict.ip-typed{grid-template-columns:minmax(0,1fr) auto;max-width:86ch}
+.ip-tq{grid-column:1/-1;margin:0;font:16.5px/1.5 var(--serif);color:var(--ink)}
+.ip-typed input{font:500 15.5px/1.3 var(--serif)}
+.ip>.ip-pass{margin:0 0 8px}
+.ip-bins.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* a bank of sentences read aloud, a few at a time */
+.ip-dbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 6px;font:500 13.5px/1.2 var(--sans);color:var(--ink-2)}
+.ip-dbar label{display:inline-flex;align-items:center;gap:7px}
+.ip-dbar select{max-width:100%}
+.ip-drill .ip-dict{grid-template-columns:205px auto minmax(0,1fr) auto auto}
+.ip-drill[data-nolabel] .ip-dict{grid-template-columns:auto minmax(0,1fr) auto auto}
+.ip-drill.no-voice .ip-dict{grid-template-columns:205px minmax(0,1fr) auto auto}
+.ip-drill.no-voice[data-nolabel] .ip-dict{grid-template-columns:minmax(0,1fr) auto auto}
+.ip-drill[data-nolabel] .ip-dl{display:none}
+.ip-dnone{padding:12px 0;font:14.5px/1.5 var(--sans);color:var(--ink-2)}
+
+/* a line of the bank saved for later, and the list of what is saved */
+.ip-bmk{display:inline-flex;align-items:center;gap:6px}
+.ip-bmk svg{flex:none;width:10px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.ip-bmk[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ip-bmk[aria-pressed="true"] svg{fill:currentColor}
+.ip-bm{margin:14px 0 0;padding:11px 0 0;border-top:1px solid var(--rule)}
+.ip-bm summary{display:flex;align-items:baseline;gap:9px;font:600 13px/1.3 var(--sans);color:var(--ink);cursor:pointer;list-style:none}
+.ip-bm summary::-webkit-details-marker{display:none}
+.ip-bm summary::before{content:"+";font:600 14px/1 var(--mono);color:var(--accent)}
+.ip-bm[open] summary::before{content:"\2212"}
+.ip-bm summary b{font:600 12px/1 var(--mono);color:var(--accent)}
+.ip-bm .note{margin:8px 0 0}
+.ip-bml{list-style:none;margin:6px 0 0;padding:0}
+.ip-bmi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid var(--rule)}
+.ip-bmi:first-child{border-top:0}
+.ip.no-voice .ip-bmi{grid-template-columns:minmax(0,1fr) auto}
+.ip-bmt{min-width:0;font:14.5px/1.5 var(--sans);color:var(--ink-2)}
+.ip-bmt b{color:var(--ink)}
+.ip-bmt small{display:block;font:600 10.5px/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.ip-bmi .linkbtn{font:13px/1.2 var(--sans)}
+
+/* marks out of 40 to a band */
+.ip-rawrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 30px}
+.ip-rawrow label{display:block;font:500 13.5px/1.4 var(--sans);color:var(--ink-2)}
+.ip-rawrow label b{font:600 16px/1 var(--mono);color:var(--ink)}
+.ip-rawrow input[type=range]{display:block;width:100%;margin:8px 0 6px;accent-color:var(--accent)}
+.ip-rawrow p{margin:0;font:14.5px/1.45 var(--sans);color:var(--ink-2)}
+.ip-rawrow p b{font:600 20px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums tabular-nums}
+
+/* the tables of the band descriptors: some bands only, one criterion at a time */
+.ip-bdbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px}
+.ip-bdbar .note{margin:0}
+.ip-bdbar .seg button{padding:7px 12px;font:600 12.5px/1 var(--mono);cursor:pointer}
+.bd-table tr.ip-hid{display:none}
+.bd-table td.ip-dim{opacity:.22}
+.bd-table thead .ip-colbtn{all:unset;display:block;cursor:pointer}
+.bd-table thead .ip-colbtn:hover{text-decoration:underline;text-underline-offset:3px}
+.bd-table thead .ip-colbtn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.bd-table thead th.ip-colon{background:var(--accent);color:#fff}
+html[data-theme="dark"] .bd-table thead th.ip-colon{color:var(--paper)}
+
+/* your own notes on a section, and the mark that it is revised */
+.ip-tools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;margin:18px 0 0;max-width:104ch}
+.ip-note{flex:1 1 420px;min-width:0;border:1px solid var(--rule);background:var(--white)}
+.ip-note summary{display:flex;align-items:baseline;gap:10px;padding:9px 14px;font:600 13px/1.3 var(--sans);color:var(--ink);cursor:pointer;list-style:none}
+.ip-note summary::-webkit-details-marker{display:none}
+.ip-note summary::before{content:"+";font:600 14px/1 var(--mono);color:var(--accent)}
+.ip-note[open] summary::before{content:"\2212"}
+.ip-note.has-text summary::after{content:"written";margin-left:auto;font:600 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ip-note div{padding:0 14px 12px}
+.ip-note textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;font:15.5px/1.6 var(--serif);color:var(--ink);background:var(--paper);
+  border:1px solid var(--rule-2);border-radius:0;resize:vertical}
+.ip-note .note{margin:6px 0 0}
+.ip-rev{flex:none}
+.ip-rev[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .ip-rev[aria-pressed="true"]{color:var(--paper)}
+
+/* the board at the top: what is done, and the days left */
+.ip-board{margin:16px 0 0;padding:16px 18px;background:var(--white);border:1px solid var(--rule-2);border-top:2px solid var(--ink)}
+.ip-btop{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;font:500 14px/1.4 var(--sans);color:var(--ink-2)}
+.ip-btop b{font:600 20px/1.2 var(--serif);color:var(--ink)}
+.ip-days{margin-left:auto;font-weight:600;color:var(--accent)}
+.ip-meter{height:6px;margin:10px 0 12px;background:var(--paper-2);overflow:hidden}
+.ip-meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.ip-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 14px;align-items:baseline;padding:8px 0;border-top:1px solid var(--rule)}
+.ip-row:first-child{border-top:0;padding-top:0}
+.ip-rowh{font:600 10.5px/1.6 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);text-decoration:none}
+.ip-rowh:hover{color:var(--accent)}
+.ip-list{display:flex;flex-wrap:wrap;gap:6px}
+.ip-go{display:inline-flex;align-items:baseline;gap:6px;padding:5px 9px;border:1px solid var(--rule-2);background:var(--paper);
+  font:500 12.5px/1.35 var(--sans);color:var(--ink-2);text-decoration:none}
+.ip-go:hover{border-color:var(--accent);color:var(--accent)}
+.ip-go.is-done{background:var(--ip-ok);border-color:var(--ip-ok-ink);color:var(--ink)}
+.ip-go.is-done::before{content:"\2713";color:var(--ip-ok-ink)}
+.ip-go small{font:600 11px/1 var(--mono);color:var(--ink-3)}
+.ip-ring{--p:0;display:inline-grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;
+  background:conic-gradient(var(--accent) calc(var(--p)*360deg),var(--paper-2) 0)}
+.ip-ring b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--paper);font:600 11.5px/1 var(--mono);color:var(--ink)}
+.ip-ringrow{display:flex;align-items:center;gap:14px;margin:14px 0 0;font:14px/1.5 var(--sans);color:var(--ink-2)}
+
+/* a highlighter for the lines of the notes, and the view of those lines only */
+.ip-marker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:4px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+.ip-marker .note{margin:0}
+.ip-marker [data-ip-hl][aria-pressed="true"]{background:var(--mark);border-color:var(--ink);color:var(--ink)}
+.ip-marker .chk:has(input:disabled){color:var(--ink-3);cursor:default}
+.ip-marker+.ip-f{margin-top:10px}
+.ip-marking .inote-sec:not(.ip-sec) [data-row]:not(.ip){cursor:pointer}
+.ip-marking .inote-sec:not(.ip-sec) [data-row]:not(.ip):not(.ip-hl):hover{outline:1px dashed var(--amber);outline-offset:2px}
+.inote-main [data-row].ip-hl{background:var(--mark)}
+.inote-main tr.ip-hl>td,.inote-main tr.ip-hl>th{background:var(--mark)!important}
+.ip-onlyhl .inote-sec:not(.ip-sec) [data-row]:not(.ip-hl),
+.ip-onlyhl .inote-sec:not(.ip-sec) :is(.inote-sh,.inote-calc,.ip-tools,.ip-jump,.ip-ringrow,.ip-coverbar,.bd-head,.ip-bdbar,p.note){display:none}
+.ip-onlyhl .inote-sec:not(.ip-sec):not(:has(.ip-hl)),
+.ip-onlyhl :is(.tablewrap,.bd-wrap,.inote-grid4,.inote-dgrid,.inote-lrtips):not(:has(.ip-hl)),
+.ip-onlyhl ul.plan-list:has(>li[data-row]):not(:has(.ip-hl)){display:none}
+
+/* the tables of the notes with their answers covered */
+.ip-coverbar{margin:10px 0 0;text-align:right;font:13px/1.4 var(--sans)}
+.ip-coverbar+.tablewrap table.plan{margin-top:4px}
+td.ip-cov{position:relative;cursor:pointer;background:var(--paper-2)!important;background-clip:content-box!important}
+td.ip-cov>*,td.ip-cov{color:transparent!important}
+td.ip-cov *{visibility:hidden}
+td.ip-cov::after{content:"Tap to see";position:absolute;inset:0;display:grid;place-items:center;padding-right:18px;
+  font:600 10px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+td.ip-cov:last-child::after{padding-right:0}
+td.ip-cov:hover::after{color:var(--accent)}
+td.ip-cov:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* a map, a plan or a diagram to label while a talk is read aloud (ielts_maps.py), and the pictures of its warm-ups */
+.ip{--m-road:#e6e1d4;--m-water:#cfe2ee;--m-green:#dcead4;--m-sand:#f1e6c6;--m-room:#fffefb;--m-open:#f2efe7}
+html[data-theme="dark"] .ip{--m-road:#3b454d;--m-water:#1f3c4c;--m-green:#263b2e;--m-sand:#4a4127;--m-room:#1a2229;--m-open:#202a31}
+.ip-mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:16px 28px;align-items:start}
+.ip-mapgrid>div{min-width:0}
+.ip-more{margin:16px 0 0;font:600 13.5px/1.4 var(--sans)}
+.ip-more a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.ip-more a:hover{color:var(--ink)}
+.ip-mapfig{min-width:0;overflow-x:auto}
+.m-map{display:block;width:100%;height:auto}
+.m-bg{fill:var(--paper);stroke:var(--rule-2);stroke-width:2}
+.m-road polyline{fill:none;stroke:var(--m-road);stroke-linecap:butt;stroke-linejoin:round}
+.m-path polyline{fill:none;stroke:var(--ink-3);stroke-dasharray:7 5;stroke-linejoin:round}
+.m-round circle{fill:var(--m-road)}
+.m-round circle+circle{fill:var(--paper)}
+.m-water :is(rect,ellipse){fill:var(--m-water)}
+.m-green rect{fill:var(--m-green)}
+.m-b rect{fill:var(--m-room);stroke:var(--ink-2);stroke-width:1.3}
+.m-b.m-open rect{fill:var(--m-open);stroke:var(--rule-2)}
+.m-b.m-park rect{fill:var(--m-open);stroke-dasharray:4 3}
+.m-b.m-sand rect{fill:var(--m-sand);stroke:none}
+.m-b.m-bridge rect{fill:var(--paper);stroke:var(--ink-2)}
+.m-t{font:600 11.5px/1 var(--sans);fill:var(--ink)}
+.m-rn{font:600 9.5px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;fill:var(--ink-2)}
+.m-dot{fill:var(--ink)}
+.m-l{font:700 14px/1 var(--sans);fill:var(--paper)}
+.m-an{display:none;font:600 10px/1 var(--sans);fill:var(--ink-3)}
+.m-an.m-key{font-weight:700;fill:var(--ip-ok-ink)}
+.is-checked .m-an{display:block}
+.m-you circle{fill:var(--accent)}
+.m-you .ring{fill:none;stroke:var(--accent);stroke-width:2}
+.m-yt{font:600 11px/1 var(--sans);fill:var(--accent)}
+.m-comp line{stroke:var(--ink);stroke-width:1.6}
+.m-comp polygon{fill:var(--ink)}
+.m-comp text{font:700 12px/1 var(--sans);fill:var(--ink)}
+.m-wall{fill:none;stroke:var(--ink);stroke-width:3}
+.m-in polygon{fill:var(--accent)}
+.m-part :is(rect,polygon){fill:var(--m-room);stroke:var(--ink-2);stroke-width:1.4}
+.m-part :is(line,polyline){fill:none;stroke:var(--ink-2);stroke-width:1.4}
+.m-part.m-thin line{stroke:var(--ink-3)}
+.m-part.m-open :is(rect,polygon){fill:var(--m-open)}
+.m-part.m-dark :is(rect,polygon){fill:var(--ink-2)}
+.m-part.m-dark2 :is(rect,polygon){fill:var(--m-road)}
+.m-part.m-pipe polyline{stroke-width:5;stroke-linejoin:round}
+.m-part.m-water rect{fill:var(--m-water)}
+.m-tag line{stroke:var(--ink-3);stroke-width:1}
+.m-tag .m-end{fill:var(--ink)}
+.m-f.is-lit :is(rect,ellipse,polygon){fill:var(--mark);stroke:var(--accent);stroke-width:3}
+.m-road.is-lit polyline,.m-path.is-lit polyline,.m-pipe.is-lit polyline{stroke:var(--accent)}
+.m-round.is-lit circle:first-child{fill:var(--accent)}
+.m-you.is-lit .ring{stroke-width:5}
+.m-tag.is-lit .m-dot,.m-cand.is-lit .m-dot{fill:var(--accent)}
+.is-checked .m-cand.is-key rect{fill:var(--ip-ok);stroke:var(--ip-ok-ink);stroke-width:2}
+.is-checked .m-tag.is-key .m-dot{fill:var(--ip-ok-ink)}
+.ip-mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 10px;font:500 13.5px/1.2 var(--sans);color:var(--ink-2)}
+.ip-mapbar label{display:inline-flex;align-items:center;gap:7px}
+.ip-mapbar .note{margin:0}
+.ip-maptask{margin:0 0 2px;font:13.5px/1.45 var(--sans);color:var(--ink-2)}
+.ip-mqs{list-style:none;margin:0;padding:0;counter-reset:ipm}
+.ip-mq{counter-increment:ipm;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:9px 0;border-top:1px solid var(--rule)}
+.ip-mq:first-child{border-top:0}
+.ip-mq>span{font:600 15.5px/1.35 var(--serif);color:var(--ink)}
+.ip-mq>span::before{content:counter(ipm) "\00a0\00a0";font:600 12px/1 var(--mono);color:var(--ink-3)}
+.ip-mq select{min-width:62px;padding:7px 8px;font:600 14px/1 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:0}
+.ip-mq.is-right select{background:var(--ip-ok);border-color:var(--ip-ok-ink);opacity:1}
+.ip-mq.is-wrong select{background:var(--ip-bad);border-color:var(--ip-bad-ink);opacity:1}
+.ip-mq .ip-why{grid-column:1/-1;margin:0}
+.ip-mapafter{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+.ip-script{margin:6px 0 0;padding:0 0 0 28px;max-width:96ch}
+.ip-script li{padding:4px 8px;font:15.5px/1.5 var(--serif);color:var(--ink);cursor:pointer}
+.ip-script li:hover{background:var(--paper-2)}
+.ip-script li.is-now{background:var(--mark)}
+.ip-turn{display:none}
+.ip-steps{margin:6px 0 0;padding:0 0 0 24px;max-width:92ch}
+.ip-steps li{margin:0 0 7px;padding-left:4px;font:15.5px/1.55 var(--serif);color:var(--ink)}
+.ip-qfig{display:block;max-width:100%;height:auto;margin:0 0 9px;background:var(--paper);border:1px solid var(--rule)}
+.q-road{fill:var(--m-road)}
+.q-b{fill:var(--m-room);stroke:var(--ink-2);stroke-width:1.2}
+.q-b.q-named{fill:var(--m-open)}
+.q-l{font:700 15px/1 var(--sans);fill:var(--ink)}
+.q-n{font:600 11px/1 var(--sans);fill:var(--ink)}
+.q-a{stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.q-h,.q-dot{fill:var(--accent)}
+.q-ring{fill:none;stroke:var(--rule-2);stroke-width:1.5}
+.q-x{stroke:var(--rule-2);stroke-width:1}
+.q-c{font:700 12px/1 var(--sans);fill:var(--ink-2)}
+
+@media (max-width:760px){
+  .ip-mapgrid{grid-template-columns:minmax(0,1fr)}
+  .m-map{min-width:500px}
+  .ip-turn{display:block;margin:6px 0 0}
+  .ip{padding:13px 13px 12px}
+  .ip-bins,.ip-bins.n3,.ip-cuegrid,.ip-cuea,.ip-rawrow,.ip-words{grid-template-columns:minmax(0,1fr)}
+  .ip-dict{grid-template-columns:auto minmax(0,1fr) auto}
+  .ip-dl{grid-column:1/-1}
+  .ip-clock b{font-size:28px}
+  .ip-days{margin-left:0}
+  .ip-t{font-size:17px}
+  .ip-row{grid-template-columns:minmax(0,1fr);gap:4px 0}
+  .ip-bins.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ip-drill .ip-dict,.ip-drill[data-nolabel] .ip-dict{grid-template-columns:auto minmax(0,1fr) auto auto}
+  .ip-drill.no-voice .ip-dict,.ip-drill.no-voice[data-nolabel] .ip-dict{grid-template-columns:minmax(0,1fr) auto auto}
+  .ip-bmk{padding:8px 9px}
+  .ip-bmk span{display:none}
+  .ip-ladder.is-all .ip-vers.n2,.ip-ladder.is-all .ip-vers.n3{grid-template-columns:minmax(0,1fr)}
+  .ip-mgrid{gap:8px 8px}
+  .ip-m{padding:8px 9px;font-size:13.5px}
+  .ip-m[data-side="l"]{font-size:14.5px}
+  .ip-coverbar{text-align:left}
+}
+@media print{
+  .ip,.ip-board,.ip-tools,.ip-bdbar,.ip-sh,.ip-ringrow,.ip-sec,.ip-jump,.ip-coverbar{display:none!important}
+  .bd-table tr.ip-hid{display:table-row}
+  .bd-table td.ip-dim{opacity:1}
+  td.ip-cov{background:transparent!important}
+  td.ip-cov,td.ip-cov>*{color:inherit!important}
+  td.ip-cov *{visibility:visible}
+  td.ip-cov::after{content:none}
+}
