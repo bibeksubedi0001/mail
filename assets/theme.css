@@ -1,0 +1,42 @@
+:root{
+  color-scheme:light;
+  --paper:#fbfaf6;--paper-2:#f2efe7;--white:#fffefb;
+  --ink:#1b2127;--ink-2:#47525c;--ink-3:#79828b;
+  --rule:#e2ddd2;--rule-2:#cdc6b8;
+  --accent:#1d6b45;--mark:#f6e6a6;--amber:#946a12;
+}
+.theme-switch{border:0;background:transparent;text-align:left;cursor:pointer}
+.theme-switch[aria-pressed="true"]{color:var(--accent)}
+.theme-switch:hover{background:var(--paper-2)}
+.theme-state::after{content:"Off"}
+.theme-switch[aria-pressed="true"] .theme-state::after{content:"On"}
+@media screen {
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#151b20;--paper-2:#202a31;--white:#1a2229;
+    --ink:#eef1f3;--ink-2:#c3ccd2;--ink-3:#a1afb9;
+    --rule:#35434d;--rule-2:#556572;
+    --accent:#8dd9af;--mark:#564821;--amber:#edc16a;
+    --new:#edbd58;--warm:#8dd9af;--soft:#a4ce95;--referral:#7ec5bb;--apply:#97beef;
+    --no:#a9b5c1;--auto:#85949e;--bounce:#f49e89;
+    --side-bg:#192127;--side-on:#2b4237;--green-tint:#263b30;--red-tint:#462e2d;
+  }
+  html[data-theme="dark"] :is(.nav-btn,.nav-a):hover{background:var(--paper-2)}
+  html[data-theme="dark"] :is(.btn.send,.btn.done,.copy.done,.cg-d.is-today .n,.inote-chips a.is-on,.wb-n,.wb-errn:hover,a.wb-err:hover,a.wb-err:hover sup,.dr-btns [data-dr="ready"][aria-pressed="true"]){color:var(--paper)}
+  html[data-theme="dark"] :is(.rep tr.r:target td,.cg-d:hover,.mine-rev,.bd-table tbody tr.bd-low td,.bd-table tbody tr.bd-low th.bd-band){background:var(--paper-2)}
+  html[data-theme="dark"] :is(.itable,.ihub-card.primary,.livebar button:hover){background:var(--white)}
+  html[data-theme="dark"] :is(.final-diff ins,.wb-good,.wb-works,.wb-errcard dd.wb-fix,.bd-table tbody tr.bd-b8 th.bd-band,.bd-table tbody tr.bd-b9 th.bd-band){background:var(--green-tint);color:var(--ink)}
+  html[data-theme="dark"] :is(.final-diff del,.wb-err,.wb-errn){background:var(--red-tint)}
+  html[data-theme="dark"] .bd-table tbody tr.bd-b6 th.bd-band{background:var(--mark)}
+  html[data-theme="dark"] :is(.phero .ph-count,.ck-top,.fl-ov.out,.pj-box.out){background:var(--paper-2);color:var(--ink)}
+  html[data-theme="dark"] :is(.ck-top,.plightbox) .btn{color:var(--ink)}
+  html[data-theme="dark"] svg.flow .k-result .sh{fill:var(--paper-2)}
+  html[data-theme="dark"] svg.flow .k-result text{fill:var(--ink)}
+  html[data-theme="dark"] svg.pchart .onbar{fill:var(--paper)}
+  html[data-theme="dark"] svg.sketch .bx.fill-g{fill:var(--green-tint)}
+  html[data-theme="dark"] svg.sketch .bx.fill-b{fill:#28394c}
+  html[data-theme="dark"] svg.sketch .bx.fill-r{fill:var(--red-tint)}
+  html[data-theme="dark"] svg.sketch .bx.fill-y{fill:var(--mark)}
+  html[data-theme="dark"] .seg button[aria-pressed="true"] .k{color:var(--paper-2)}
+}
+@media print{.theme-switch{display:none}}

@@ -1,0 +1,18 @@
+/* ---------- professors from Nepal and India (nepal_india_faculty.py) */
+table.plan.ni td:first-child{min-width:200px}
+table.plan.ni td:nth-child(2){min-width:130px;color:var(--ink)}
+table.plan.ni td:nth-child(3){min-width:300px}
+table.plan.ni td:nth-child(4){min-width:210px}
+table.plan.ni td:nth-child(5){min-width:140px;color:var(--ink)}
+table.plan.ni small b{font-weight:600;color:var(--ink)}
+table.plan.ni small a{overflow-wrap:anywhere}
+table.plan.ni .ni-q{font-size:13px;line-height:1.5}
+table.plan.ni .ni-stop{color:var(--bounce)}
+table.plan.ni .ni-stop b{color:var(--bounce)}
+table.plan.ni .ni-ask{font-style:italic}
+table.plan.ni .ni-new{font:600 12.5px/1.3 var(--sans);color:var(--accent)}
+table.plan.ni .ni-rank{font-variant-numeric:tabular-nums}
+table.plan.ni .ni-rank.first{margin-top:8px}
+table.plan.ni .ni-rank b,table.plan.ni .ni-rank .nb{white-space:nowrap}
+table.plan.ni .ni-rank i{font-style:normal;color:var(--ink-3)}
+.plan-h .h3n{margin-left:6px;font:400 15px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink-3)}

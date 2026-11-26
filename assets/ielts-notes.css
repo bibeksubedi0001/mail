@@ -1,0 +1,119 @@
+/* IELTS Band Criteria & Notes + shared sticky sidebar (ielts_notes.py) */
+.inote-layout{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:0 48px;align-items:start}
+.inote-main{min-width:0;container-type:inline-size}
+/* Writing Task 1: the figure needs room, so task and model stack when the reading column is narrow */
+@container (max-width:1080px){
+  .itask-body.k-w1,.ielts-q .itask-body.k-w1{grid-template-columns:minmax(0,1fr);gap:20px 0}
+  .itask-body.k-w1 .ifig img{max-width:100%}
+}
+.inote-side{position:sticky;top:calc(var(--nav-h) + 64px);max-height:calc(100vh - var(--nav-h) - 80px);overflow-y:auto;
+  scrollbar-width:thin;padding:6px 0 18px 20px;border-left:1px solid var(--rule);margin-top:28px}
+.inote-h{margin:0 0 10px;font:600 10.5px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.inote-g{margin:0 0 14px}
+.inote-g:last-child{margin-bottom:0}
+.inote-gl{margin:0 0 5px;font:600 10px/1.2 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+.inote-side a{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0 4px 10px;margin-left:-10px;
+  border-left:2px solid transparent;font:13px/1.38 var(--sans);color:var(--ink-2);text-decoration:none}
+.inote-side a:hover{color:var(--ink)}
+.inote-side a.is-on,.inote-side a[aria-current="page"]{color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+.inote-side a .k{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.inote-side a.inote-gt{display:block;margin:0 0 6px;padding:0;border:0;font:600 12.5px/1.35 var(--sans);color:var(--ink)}
+.inote-side a.inote-gt:hover{color:var(--accent)}
+.inote-chips{display:flex;flex-wrap:wrap;gap:5px}
+.inote-side .inote-chips a{display:inline-block;min-width:28px;margin:0;padding:2px 6px;border:1px solid var(--rule-2);background:var(--white);
+  font:12px/1.45 var(--sans);font-variant-numeric:tabular-nums;text-align:center;color:var(--ink-2)}
+.inote-side .inote-chips a:hover{border-color:var(--accent);color:var(--accent)}
+.inote-side .inote-chips a.is-on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+/* the practice pages keep their list of jumps for narrow screens; where the sidebar shows, it holds the same links */
+.inote-layout .ijumps{display:none}
+.inote-sep{height:1px;background:var(--rule);margin:14px 0}
+.inote-mob{display:none;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:20px 0 0;padding:10px 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font:13.5px/1.5 var(--sans)}
+.inote-mob a{color:var(--ink-2);text-decoration:none}
+.inote-mob a:hover{color:var(--accent);text-decoration:underline}
+
+.inote-sec{scroll-margin-top:70px}
+.inote-sh{margin:30px 0 10px;font:600 19px/1.3 var(--serif);letter-spacing:-.004em;color:var(--ink);scroll-margin-top:72px}
+.inote-callout{margin:18px 0 0;padding:12px 16px;background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--accent);
+  font:14.5px/1.58 var(--sans);color:var(--ink-2)}
+.inote-callout b{color:var(--ink)}
+
+/* band calculator */
+.inote-calc{margin:20px 0 0;padding:14px 18px;background:var(--white);border:1px solid var(--rule-2)}
+.inote-calc>.lbl{display:block;margin:0 0 10px;color:var(--accent)}
+.calc-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font:500 13.5px/1.2 var(--sans);color:var(--ink-2)}
+.calc-row label{display:inline-flex;align-items:center;gap:7px}
+.calc-row select{padding:5px 8px;font:600 13.5px/1.2 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule-2)}
+.calc-out{margin-left:auto;display:flex;align-items:baseline;gap:10px;padding-left:16px;border-left:1px solid var(--rule)}
+.calc-out b{font:600 28px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums tabular-nums}
+.calc-out small{font:12.5px/1.3 var(--sans);color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* tables */
+table.inote-t td{font-size:14.5px;line-height:1.52;vertical-align:top}
+table.inote-t td:first-child{font-weight:600;color:var(--ink);min-width:155px}
+table.inote-jump th.hi{color:var(--accent)}
+table.inote-jump td:nth-child(4){background:rgba(29,107,69,.045)}
+table.inote-conv td:first-child{min-width:58px;font:600 15px/1.4 var(--mono);color:var(--accent)}
+table.inote-conv td:nth-child(2),table.inote-conv td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* official band descriptor tables */
+.bd-wrap{margin:22px 0 0}
+.bd-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;margin-bottom:10px}
+.bd-head h4{margin:0;font:600 18.5px/1.28 var(--serif)}
+.bd-sub{margin:3px 0 0;font:13px/1.45 var(--sans);color:var(--ink-3)}
+.bd-table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--rule-2);font:13.5px/1.48 var(--sans)}
+.bd-table thead th{padding:10px 12px;text-align:left;background:var(--ink);color:var(--paper);font:600 11px/1.3 var(--sans);
+  letter-spacing:.08em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.14)}
+.bd-table thead th:first-child{width:54px;text-align:center}
+.bd-table tbody th.bd-band{text-align:center;vertical-align:top;padding:11px 8px;background:var(--paper-2);border-bottom:1px solid var(--rule);
+  border-right:1px solid var(--rule-2);font:600 17px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.bd-table tbody tr.bd-b8 th.bd-band,.bd-table tbody tr.bd-b9 th.bd-band{background:#e7f0ea;color:var(--accent)}
+.bd-table tbody tr.bd-b6 th.bd-band{background:#f7efe0;color:var(--amber)}
+.bd-table tbody td{vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);color:var(--ink)}
+.bd-table tbody td:last-child{border-right:0}
+.bd-table tbody td p{margin:0}
+.bd-table tbody td ul{margin:0;padding-left:1.15em}
+.bd-table tbody td li{margin:0 0 5px}
+.bd-table tbody td li:last-child{margin-bottom:0}
+.bd-table tbody td b{color:var(--bounce);font-weight:600}
+.bd-table tbody tr.bd-low td,.bd-table tbody tr.bd-low th.bd-band{opacity:.88;background:#faf8f3}
+
+/* cards & grids */
+.inote-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:12px 0 0}
+.inote-card{padding:14px 16px;background:var(--white);border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.inote-n{display:block;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.inote-card>b{display:block;font:600 16.5px/1.3 var(--serif);margin-bottom:6px}
+.inote-card p{margin:0;font:13.8px/1.52 var(--sans);color:var(--ink-2)}
+.inote-card .plan-list{margin:8px 0 0;font:13.8px/1.52 var(--sans);color:var(--ink-2)}
+.inote-card .plan-list li{margin-bottom:6px}
+.inote-card code,.inote-callout code,.inote-chk code{font:500 12.5px/1.3 var(--mono);background:var(--paper-2);padding:1px 5px;color:var(--ink)}
+
+.inote-dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:12px 0 0}
+.inote-dcard{padding:14px 16px;background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--accent)}
+.inote-dcard>b{display:block;font:600 16px/1.3 var(--serif);margin-bottom:5px}
+.inote-dcard p{margin:0;font:14px/1.55 var(--sans);color:var(--ink-2)}
+
+.inote-lr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 36px;align-items:start;margin-top:8px}
+.inote-lrtips{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.inote-tag{display:inline-block;margin-right:6px;padding:1px 6px;background:var(--paper-2);border:1px solid var(--rule-2);
+  font:600 10.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.inote-chk code{font:500 12.5px/1.3 var(--mono);background:var(--paper-2);padding:1px 4px}
+
+@media (max-width:1180px){
+  .inote-layout{grid-template-columns:minmax(0,1fr)}
+  .inote-side{display:none}
+  .inote-mob{display:flex}
+  .inote-layout .ijumps{display:block}
+  .inote-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inote-lr{grid-template-columns:minmax(0,1fr)}
+  .inote-lrtips{margin-top:0}
+}
+@media (max-width:760px){
+  .inote-grid4,.inote-dgrid{grid-template-columns:minmax(0,1fr)}
+  .calc-out{margin-left:0;padding-left:0;border-left:0;width:100%}
+  .bd-table{font-size:12.8px}
+}
+@media print{
+  .inote-side,.inote-mob,.bd-toggle,.inote-calc{display:none!important}
+  .inote-layout{grid-template-columns:minmax(0,1fr)}
+}
