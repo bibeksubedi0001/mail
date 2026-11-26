@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Not found</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo-192.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d6b45'/%3E%3Cpath d='M10 55V31L32 8l22 23v24z' fill='%23fbfaf6'/%3E%3Cpath d='M16.2 31l9.6-10 2.8 2.6 3.4-3.4 3.4 3.4 2.8-2.6 9.6 10z' fill='%231d6b45'/%3E%3Cpath d='M10 31l22 14 22-14v4.8L32 49.8 10 35.8z' fill='%231d6b45'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<script>(function () {
+  var root = document.documentElement, key = 'rr:theme', system = matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  var choice = saved();
+  function apply() {
+    var dark = choice === 'dark' || (choice !== 'light' && system.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', String(dark)); });
+    var bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = dark ? '#151b20' : '#fbfaf6';
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded', apply);
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-theme-toggle]')) return;
+    choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(key, choice); } catch (err) {}
+    apply();
+  });
+  system.addEventListener('change', apply);
+  window.addEventListener('storage', function (e) { if (e.key === key || e.key === null) { choice = saved(); apply(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { choice = saved(); apply(); } });
+})();</script>
+<link rel="stylesheet" href="/assets/theme.css?v=0ae7ec2d">
+<style>html{background:var(--paper);color:var(--ink)}body{margin:15vh auto 0;max-width:360px;padding:0 24px;font:17px/1.5 Georgia,serif}a{color:var(--accent)}
+.logo{display:block;margin:0 0 22px}</style>
+</head>
+<body><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><rect width='64' height='64' fill='#1d6b45'/><path d='M10 55V31L32 8l22 23v24z' fill='#fbfaf6'/><path d='M16.2 31l9.6-10 2.8 2.6 3.4-3.4 3.4 3.4 2.8-2.6 9.6 10z' fill='#1d6b45'/><path d='M10 31l22 14 22-14v4.8L32 49.8 10 35.8z' fill='#1d6b45'/></svg><p>There is no page at this address.</p><p><a href="/">Go to the start</a></p></body>
+</html>
